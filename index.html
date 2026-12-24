@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5fc">
+<title>Tectonic</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<svg width="35" height="35" viewBox="0 0 35 35" aria-hidden="true">
+<path fill="#644ce2" d="M0 5Q0 0 5 0H20V10H10V22H0Z"/>
+<path fill="#ffa36d" d="M23 0H30Q35 0 35 5V10H23Z"/>
+<path fill="#a396ff" d="M13 13H35V23H23V35H13Z"/>
+<path fill="#644ce2" d="M26 26H35V30Q35 35 30 35H26ZM0 25H10V35H5Q0 35 0 30Z"/>
+</svg>
+<h1>Tectonic</h1>
+<button id="help" aria-label="How to play">?</button>
+<button id="new"><span>+</span> New game</button>
+</header>
+<section>
+<div id="info"><b id="level"></b><span id="size"></span>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><time></time></div>
+<div id="board"></div>
+<nav>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11q7 0 7 9"/></svg>Undo</button>
+<button id="erase"><svg viewBox="0 0 24 24"><path d="m3 14 11-11q1-1 2 0l5 5q1 1 0 2L10 21H8l-5-5q-1-1 0-2M8 9l7 7M10 21h11"/></svg>Erase</button>
+<button id="notes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5L9 20zM14 5l5 5"/></svg>Notes</button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+</nav>
+<div id="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+</section>
+</main>
+<dialog><h2></h2><article></article><form method="dialog"><button>Close</button></form></dialog>
+<script src="generator.js"></script>
+<script src="game.js"></script>
+</html>
