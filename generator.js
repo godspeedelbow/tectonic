@@ -8,7 +8,7 @@ function shuffled(items) {
 }
 
 function generate(level){
-  const n=5+level, ids=Array.from({length:n*n},(_,i)=>i)
+  const n=[5,7,9][level], rows=[5,8,11][level], ids=Array.from({length:n*rows},(_,i)=>i)
   const dx=(i,j)=>Math.abs(i%n-j%n)
   const dy=(i,j)=>Math.abs(Math.floor(i/n)-Math.floor(j/n))
   const edges=ids.map(i=>ids.filter(j=>dx(i,j)+dy(i,j)===1))
@@ -24,6 +24,19 @@ function generate(level){
         if(j===undefined) break
         group.push(j)
         region[j]=i
+      }
+    }
+    // Absorb small pockets into adjacent regions wherever possible.
+    for(const i of shuffled(ids)){
+      const r=region[i]
+      const own=ids.filter(k=>region[k]===r)
+      if(own.length>2) continue
+      for(const j of edges[i]){
+        const other=region[j]
+        if(other!==r && region.filter(k=>k===other).length+own.length<=5){
+          own.forEach(k=>region[k]=other)
+          break
+        }
       }
     }
     const sizes=ids.map(i=>region.filter(r=>r===region[i]).length)
@@ -66,8 +79,8 @@ function generate(level){
       grid[i]=0
       budget=3000
       if(count()!==1) grid[i]=solution[i]
-      else if(--clues<=[11,11,9][level]) break
+      else if(--clues<=[11,16,16][level]) break
     }
-    return {n,region,solution,given:grid,level}
+    return {n,rows,region,solution,given:grid,level}
   }
 }
